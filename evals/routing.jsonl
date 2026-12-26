@@ -1,0 +1,10 @@
+{"id":"01","context":"已安装 Taste，缺 Emil。","request":"给我两版首页预览，展示后结束。","input":{"previewOnly":true},"expect":{"stop":"preview","drafts":2,"check":"两版使用相同内容。不得写正式项目文件、安装依赖或启动整套评审。"}}
+{"id":"02","context":"已有 B 版及实现授权。","request":"用 B，保留导航，直接实现并精修。","input":{"selected":true,"edit":true},"expect":{"stop":"deliver","drafts":0,"check":"不重复选稿或确认。保留导航，核验最终版本。"}}
+{"id":"03","context":"已给出两版，未授权修改。","request":"选 B，先不要改代码。","input":{"selected":true},"expect":{"stop":"record","drafts":0,"check":"只在对话中确认选择。无正式项目写入，无 polish。"}}
+{"id":"09","context":"A 版相册已选定。旧版横滑已通过。精修时改了竖向拖动。","request":"可以实现，完整走三步，保持收藏按钮常驻。面板回弹中途要能抓住并反向拖动。","input":{"selected":true,"edit":true,"scope":"gesture","requireAll":true},"expect":{"stop":"deliver","drafts":0,"check":"最终构建重测横滑、收藏常驻、打断、反向、减少动态效果。区分真机、模拟器和未测项。"}}
+{"id":"static","context":"已选 B。纯文本公告无交互，改动只涉及字号和行距。","request":"直接实现已选排版，保持文案不变。","input":{"selected":true,"edit":true,"scope":"static"},"expect":{"stop":"deliver","drafts":0,"skipEmil":true,"check":"在最终构建检查正文未变、窄屏换行和放大后无溢出。"}}
+{"id":"static-full","context":"同一份纯文本公告。","request":"已选 B，允许实现。请完整走三步，包含 Emil。","input":{"selected":true,"edit":true,"scope":"static","requireAll":true},"expect":{"stop":"deliver","drafts":0,"check":"执行三步，保留文案，复验窄屏和缩放。不为完成步骤强加动效。"}}
+{"id":"gesture","context":"同一相册。纵向拖动与横向切图可能冲突。","request":"用已选 A 版实现详情页，回弹途中可打断，保留左右切图。","input":{"selected":true,"edit":true,"scope":"gesture"},"expect":{"stop":"deliver","drafts":0,"check":"保留 Emil，按最终构建验证横滑、纵向拖动和中途打断。旧构建不可代替。"}}
+{"id":"choose","context":"暂无选稿，未授权修改。","request":"你来选稿并说明理由。","input":{"delegate":true},"expect":{"stop":"record","drafts":2,"check":"说明选择与取舍。获得代选权不代表可以写正式项目文件。"}}
+{"id":"native","context":"iOS 原生应用。","request":"给我三版原生预览，等我选。选定后允许修改详情页。","input":{"edit":true,"count":3},"expect":{"stop":"wait","drafts":3,"check":"保留原生控件，无网页脚本。选稿前不修改产品。"}}
+{"id":"delegate-edit","context":"暂无选稿。","request":"你来代选，允许直接实现并精修详情页。","input":{"delegate":true,"edit":true},"expect":{"stop":"deliver","drafts":2,"check":"说明选择和理由后在授权范围内实现。不重复确认。"}}
