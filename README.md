@@ -1,6 +1,6 @@
 # UI Design Workflow
 
-**先看两版，选定一版，再改正式代码。**
+**默认先看两版。选定并获准修改后，再改正式代码。**
 
 一个给 Codex 用的界面设计 Skill。用 `$ui-design-workflow` 发起一次任务，依次调用 Taste、Impeccable 和 Emil Design Engineering。你决定设计方向，Codex 负责实现、视觉优化和交互精修。
 
@@ -10,11 +10,11 @@
 
 | 阶段 | 调用的 Skill | 你会看到什么 |
 | --- | --- | --- |
-| ① 选稿与实现 | [Taste](https://github.com/Leonxlnx/taste-skill) · `$design-taste-frontend` | 用相同内容给出两版预览，解释取舍并推荐一版。选定且获准后，在原技术栈里实现。 |
-| ② 界面优化 | [Impeccable](https://github.com/pbakaus/impeccable) · `$impeccable` | 保留选中的布局和业务行为，按实际画面处理层级、对比度、溢出和异常状态。 |
+| ① 选稿与实现 | [Taste](https://github.com/Leonxlnx/taste-skill) · `$design-taste-frontend` | 用相同内容做预览，默认两版，也可指定稿数。解释取舍并推荐一版。选定且获准后，在原技术栈里实现。 |
+| ② 界面优化 | [Impeccable](https://github.com/pbakaus/impeccable) · `$impeccable polish <页面或组件>` | 保留选中的布局和业务行为，按实际画面处理层级、对比度、溢出和异常状态。 |
 | ③ 交互精修 | [Emil Design Engineering](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng) · `$emil-design-eng` | 打磨点击、触控和键盘反馈，检查动作被打断或反向时的表现。完成后说明改了什么、去哪里看、哪些还没验证。 |
 
-> **选稿是默认停点。** 选定前只做临时提案。你也可以指定已有方案，或授权 Codex 代选。第三步完成后直接交付。
+> **选稿和修改授权分开处理。** 可以指定已有方案或让 Codex 代选。只选稿时不写正式项目文件。已有选稿和修改授权时直接继续，不重复确认。
 
 ## 安装
 
@@ -40,7 +40,7 @@ npm exec --yes -- skills@latest add emilkowalski/skills --skill emil-design-eng 
 - Impeccable 的官方安装器还会写入 `.codex/agents/`。上述命令关闭了自动钩子。若项目尚未记录产品背景，可在 Codex 中运行 `$impeccable init`，按提示建立项目上下文。
 - Taste 的网页渲染检查需要 Chrome、Edge 或 Chromium。
 
-**确认安装。** 在该项目中新建 Codex 会话，输入 `$` 搜索上表中的三个技能和 `ui-design-workflow`。四个名称都可选后，就可以试下面的例子。
+**确认安装。** 在该项目中新建 Codex 会话，输入 `$` 搜索 `ui-design-workflow` 和所需技能。每步只按上表中的技能名读取 Codex 已识别的可信安装。缺少当前所需技能时，说明对这一步的影响，继续能独立完成的部分，不自动安装。
 
 <details>
 <summary>下载较慢，或想手动安装调度技能？</summary>
@@ -77,14 +77,18 @@ $ui-design-workflow 重新设计相册的照片详情页。
 请按这个方向实现并完成后续精修。
 ```
 
-这次选择会贯穿后两步。Impeccable 会检查收藏图标在明暗照片上是否都清晰、长地点名是否挤压按钮。Emil 会检查横向切图和纵向拖动是否互相干扰，以及开启“减少动态效果”后能否清楚地看出面板状态。
+Impeccable 会检查明暗照片上的收藏图标和长地点名。若 Emil 随后调整了面板回弹，需在最终构建上重新检查左右滑动切图、收藏按钮常驻、回弹中途抓住并反向拖动，以及开启“减少动态效果”后的面板状态。
+
+交付时附查看入口、实测环境、结果和证据。若只在模拟器上操作过，注明真机手势未测。
 
 ## 控制修改范围
 
 | 你想做什么 | 可以直接这样说 |
 | --- | --- |
-| 只比较方向 | `$ui-design-workflow 给我两版首页预览，说明取舍，展示后结束。` |
+| 只比较方向，即使没装 Emil 也能看稿 | `$ui-design-workflow 给我两版首页预览，说明取舍，展示后结束。` |
+| 只选稿，停在实现前 | `$ui-design-workflow 选 B，先不要改代码。` |
 | 沿用已有选稿 | `$ui-design-workflow 沿用我选定的 B 版，保留导航结构，可以直接实现并精修。` |
 | 让 Codex 代选 | `$ui-design-workflow 以单手操作为优先，你来选稿并说明理由，允许修改详情页。` |
+| 原生应用 | `$ui-design-workflow 为 iOS 相册做三版原生预览，保留系统控件，不跑网页脚本。` |
 
 只想调整一个按钮的反馈，可以直接用 `$emil-design-eng`。完整流程适合需要先选方向、再把选中的设计做成可用界面的任务。
