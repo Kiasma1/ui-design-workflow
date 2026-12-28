@@ -37,9 +37,10 @@ test('局部修复只读相关入口，完整流程和交互复测仍保留', t 
   const rows = cases.map(c => compare(dir,c));
   for (const row of rows) assert.equal(row.mismatch, false, row.id);
   assert.deepEqual(rows.filter(x => x.savedBytes).map(x => [x.id, x.savedBytes]), [
-    ['static', sizes[2]], ['local-focus', sizes[0]+sizes[1]], ['local-static', sizes[0]+sizes[1]+sizes[2]]
+    ['static', sizes[2]], ['local-focus', sizes[0]+sizes[1]], ['local-static', sizes[0]+sizes[1]+sizes[2]],
+    ['local-click', sizes[0]+sizes[1]], ['local-gesture', sizes[0]+sizes[1]]
   ]);
-  for (const id of ['02','09','gesture','static-full','delegate-edit']) {
+  for (const id of ['02','09','gesture','static-full','delegate-edit','local-full']) {
     const row = rows.find(r => r.id === id);
     assert.equal(row.full.stop, 'deliver');
     assert.equal(Object.keys(row.full.reads).length, 4);

@@ -1,12 +1,12 @@
 # UI Design Workflow
 
-**需要探索方向时默认两版。已有方案或只修局部时，沿用原有选择和授权。**
+**探索方向时默认两版。已有方案或只修局部时，沿用原有选择和授权。**
 
 一个给 Codex 用的界面设计 Skill。用 `$ui-design-workflow` 发起一次任务，按任务选择 Taste、Impeccable 和 Emil Design Engineering。你决定设计方向，Codex 负责实现、视觉优化和交互精修。
 
 [安装](#安装) · [看一次完整对话](#看一次完整对话) · [控制修改范围](#控制修改范围) · [查看调度规则](./SKILL.md)
 
-## 三步怎样衔接
+## 按任务选择步骤
 
 | 阶段 | 调用的 Skill | 你会看到什么 |
 | --- | --- | --- |
@@ -28,7 +28,7 @@
 npm exec --yes -- skills@latest add Kiasma1/ui-design-workflow --skill ui-design-workflow -a codex -y
 ```
 
-### 首次使用时补齐三个依赖
+### 按需安装上游技能
 
 ```sh
 npm exec --yes -- skills@latest add Leonxlnx/taste-skill --skill design-taste-frontend -a codex -y
@@ -92,6 +92,6 @@ Impeccable 会检查明暗照片上的收藏图标和长地点名。若 Emil 随
 | 让 Codex 代选 | `$ui-design-workflow 以单手操作为优先，你来选稿并说明理由，允许修改详情页。` |
 | 原生应用 | `$ui-design-workflow 为 iOS 相册做三版原生预览，保留系统控件，不跑网页脚本。` |
 
-只调整一个按钮的键盘反馈，直接进入交互复核。仅调整已有静态文字时，核对最终构建的文本、换行、放大和溢出。交互风险不明时保留 Emil。完整流程适合需要先选方向、再把选中的设计做成可用界面的任务。
+只修点击、焦点或手势，直接用 Emil 核对受影响的操作。仅调整已有静态文字时，核对最终构建的文本、换行、放大和溢出。交互风险不明时保留 Emil。完整流程适合需要先选方向、再把选中的设计做成可用界面的任务。
 
 [调度评测与读取量对照](./evals/README.md)列出了实测范围和局限。已选稿的纯静态实现按需跳过 Emil。明确要求三步时保留三步。

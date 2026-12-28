@@ -1,4 +1,4 @@
 interface:
   display_name: "界面设计与实现"
   short_description: "按需选稿、实现或局部修改，在最终构建复验"
-  default_prompt: "用 $ui-design-workflow 按当前要求确定设计阶段，沿用已有选择和授权。需要选稿时再停下。"
+  default_prompt: "用 $ui-design-workflow 按任务选择步骤。局部修复沿用现有设计，只选稿时不修改项目。"

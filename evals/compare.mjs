@@ -15,8 +15,8 @@ function measure(dir, input, conditional) {
   const skip = conditional && scope === 'static' && !requireAll;
   let entries = ids.slice(0, drafts ? 2 : 1);
   if (stop === 'deliver') {
-    if (conditional && local && !requireAll && ['static','focus'].includes(scope)) {
-      entries = scope === 'focus' ? [ids[0], ids[3]] : [ids[0]];
+    if (conditional && local && !requireAll) {
+      entries = skip ? [ids[0]] : [ids[0], ids[3]];
     } else entries = skip ? ids.slice(0, 3) : ids;
   }
   const reads = {};
