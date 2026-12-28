@@ -8,13 +8,19 @@ export const cases = readFileSync(new URL('routing.jsonl', import.meta.url), 'ut
 
 // Hand-labelled inputs, not an interpretation of the user prompt by a model.
 function measure(dir, input, conditional) {
-  const {selected, previewOnly, delegate, edit, count = 2, scope, requireAll} = input;
+  const {local, previewOnly, delegate, edit, count = 2, scope, requireAll} = input;
+  const selected = input.selected || local;
   const drafts = selected ? 0 : count;
   const stop = previewOnly ? 'preview' : !selected && !delegate ? 'wait' : !edit ? 'record' : 'deliver';
   const skip = conditional && scope === 'static' && !requireAll;
-  const entries = stop === 'deliver' ? (skip ? 3 : 4) : drafts ? 2 : 1;
+  let entries = ids.slice(0, drafts ? 2 : 1);
+  if (stop === 'deliver') {
+    if (conditional && local && !requireAll) {
+      entries = skip ? [ids[0]] : [ids[0], ids[3]];
+    } else entries = skip ? ids.slice(0, 3) : ids;
+  }
   const reads = {};
-  for (const name of ids.slice(0, entries)) {
+  for (const name of entries) {
     const path = name === ids[0] ? new URL('../SKILL.md', import.meta.url) : join(dir, name, 'SKILL.md');
     const data = readFileSync(path);
     const declared = data.toString('utf8').match(/^name:[ \t]*["']?([a-z0-9-]+)["']?[ \t]*\r?$/m)?.[1];
@@ -30,7 +36,9 @@ export function compare(dir, {id, input, expect}) {
   const mismatch = [full, conditional].some(x => x.stop !== expect.stop || x.drafts !== expect.drafts) ||
     Object.hasOwn(full.reads, ids[3]) !== (expect.stop === 'deliver') ||
     Object.hasOwn(conditional.reads, ids[3]) !== (expect.stop === 'deliver' && !expect.skipEmil);
-  return {id, full, conditional, savedBytes:full.bytes - conditional.bytes, mismatch};
+  const wrongSkills = expect.upstream &&
+    JSON.stringify(Object.keys(conditional.reads).slice(1)) !== JSON.stringify(expect.upstream);
+  return {id, full, conditional, savedBytes:full.bytes - conditional.bytes, mismatch:mismatch || !!wrongSkills};
 }
 
 if (import.meta.main) {
